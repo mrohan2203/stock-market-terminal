@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Terminal | Live Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="title-group">
+                <h1>Market Terminal</h1>
+                <p class="subtitle">Live Analysis</p>
+            </div>
+            
+            <div class="live-badge-container" id="liveBadge">
+                <div class="pulse-dot"></div>
+                <div class="price-info">
+                    <span id="tickerDisplay">---</span>
+                    <span id="livePrice">$0.00</span>
+                    <span id="priceChange">(+0.00)</span>
+                </div>
+            </div>
+        </header>
+
+        <form class="controls" autocomplete="off" onsubmit="return false;">
+            <div class="input-group">
+                <label for="tickerInput">Ticker Symbol</label>
+                <div class="search-container">
+                    <input type="text" id="tickerInput" placeholder="Search (e.g. Apple or AAPL)" autocomplete="off">
+                    <div id="suggestionBox" class="suggestion-box"></div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="periodSelect">Range</label>
+                <select id="periodSelect">
+                    <option value="1mo">1 Month</option>
+                    <option value="6mo">6 Months</option>
+                    <option value="1y">1 Year</option>
+                    <option value="2y">2 Years</option>
+                    <option value="5y">5 Years</option>
+                    <option value="max">Max</option>
+                </select>
+            </div>
+
+            <button type="button" class="update-btn" onclick="updateDashboard()">Update</button>
+        </form>
+
+        <div class="dashboard-grid">
+            <div id="chart-container">
+                <div id="chart"></div>
+            </div>
+
+            <aside class="news-sidebar">
+                <h3>Market News</h3>
+                <div id="news-feed">
+                    <p class="placeholder-text">Enter a ticker to see latest news...</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
